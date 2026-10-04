@@ -22,7 +22,7 @@ docker compose up -d
 docker compose exec fixmystreet bash -lc 'echo "ja_JP.UTF-8 UTF-8" >> /etc/locale.gen && locale-gen ja_JP.UTF-8 && cd /var/www/fixmystreet/fixmystreet && commonlib/bin/gettext-makemo && systemctl restart fixmystreet'
 ```
 
-`http://<ホスト>:18382/` で日本語の FixMyStreet が開きます（ポートは `docker-compose.override.yml` で変更できます）。
+`http://<ホスト>:18394/` で日本語の FixMyStreet が開きます（ポートは `docker-compose.override.yml` で変更できます）。
 
 地域の判定は MapIt Global（`https://global.mapit.mysociety.org/`）で日本の市区町村・区が引けます（名古屋市＝area 989637、中区＝871979 のように OSM の行政境界）。対応機関（body）と分類（category）は管理画面 `/admin`（`bin/createsuperuser` で管理者を作成）から登録します。管理画面のログインを自動化しづらい場合は、DB に直接入れる SQL の例を `docs/nagoya-body.sql` に置いています。
 

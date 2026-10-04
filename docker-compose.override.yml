@@ -1,0 +1,21 @@
+# fixmystreet-jp: 日本語ロケール検証用。ポートは 18394（8000 は他サービスが使用中）、設定は conf/general.yml-jp
+services:
+  nginx:
+    ports: !override
+      - "18394:80"
+  fixmystreet:
+    volumes:
+      - ./conf/general.yml-jp:/var/www/fixmystreet/fixmystreet/conf/general.yml
+      - ./locale/ja_JP.UTF-8:/var/www/fixmystreet/fixmystreet/locale/ja_JP.UTF-8
+      # 地図を国土地理院の淡色地図にする（MAP_TYPE: 'OSM::GSI'）。公式イメージに無いファイルなので差し込む
+      - ./perllib/FixMyStreet/Map/OSM/GSI.pm:/var/www/fixmystreet/fixmystreet/perllib/FixMyStreet/Map/OSM/GSI.pm:ro
+      - ./web/js/map-gsi.js:/var/www/fixmystreet/fixmystreet/web/js/map-gsi.js:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - type: tmpfs
+        target: /run
+        tmpfs:
+          size: "104857600"
+      - type: tmpfs
+        target: /run/lock
+        tmpfs:
+          size: "104857600"

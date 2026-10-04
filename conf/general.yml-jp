@@ -173,7 +173,9 @@ GEOCODING_DISAMBIGUATION: ''
 # The type of map you want to use. If left blank, the default is OpenStreetMap.
 # Other options are currently pretty UK specific, including "FMS" for UK
 # FixMyStreet.
-MAP_TYPE: 'OSM'
+# 日本語版は国土地理院の淡色地図（OSM::GSI）。tile.openstreetmap.org は利用規約で
+# 大量アクセスを想定していないため、自社サーバーで公開するときは使わない。
+MAP_TYPE: 'OSM::GSI'
 
 # FixMyStreet uses a templating cobrand system to provide different looks for
 # different installations. In the common case, if your templates are in the

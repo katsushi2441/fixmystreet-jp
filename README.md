@@ -34,7 +34,7 @@ docker compose exec fixmystreet bash -lc 'echo "ja_JP.UTF-8 UTF-8" >> /etc/local
 
 ## 解説記事
 
-- 導入と日本語化の実録: https://katsushi2441.github.io/vwork/articles/2026-09-07-fixmystreet-japanese-guide.html
+- 導入と日本語化の実録: https://exbridge.jp/vibeblog/2026-09-07-fixmystreet-japanese-guide.html
 
 ## ライセンス
 

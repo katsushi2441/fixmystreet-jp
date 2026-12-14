@@ -10,7 +10,7 @@
 - `AI-START-HERE.md` … Claude Code 等の AI エージェントに渡すと設置を任せられる指示書
 - `tools/nagoya-body.sql` … 対応機関（例: 名古屋市）と分類3件を DB に直接登録する SQL。他の市区町村は area id と名前を差し替え
 - `tools/find-area.sh` … 緯度経度から MapIt Global の area id（市区町村・区）を引くワンライナー
-- `prompts/` … 設置後に AI に頼む作業の指示文（分類の追加・通報先メールの変更・自治体の追加・公開URLの設定）
+- `prompts/` … 設置後に AI に頼む作業の指示文（分類と通報先メールの追加・自治体の追加・公開URLへの切り替え）
 
 ## 前提
 

@@ -4,6 +4,12 @@ services:
     ports: !override
       - "18394:80"
   fixmystreet:
+    # 公式の docker-compose.yml は、起動のたびに superuser@example.org を公開されている見本のパスワードで
+    # 管理者として作る（コンテナ内の 99-fixmystreet が SUPERUSER_EMAIL/SUPERUSER_PASSWORD を見る）。
+    # 空にして作らせない。管理者は手順書3章の bin/createsuperuser で自分のアドレスとパスワードで作る。
+    environment:
+      SUPERUSER_EMAIL: ''
+      SUPERUSER_PASSWORD: ''
     volumes:
       - ./conf/general.yml-jp:/var/www/fixmystreet/fixmystreet/conf/general.yml
       - ./locale/ja_JP.UTF-8:/var/www/fixmystreet/fixmystreet/locale/ja_JP.UTF-8
